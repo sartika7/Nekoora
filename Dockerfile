@@ -30,4 +30,4 @@ RUN mkdir -p uploads/barang uploads/profil \
 ENV PORT=8080
 EXPOSE 8080
 
-CMD ["sh", "-c", "php /var/www/html/docker/import_db.php; port=${PORT:-8080}; mkdir -p uploads/barang uploads/profil; chown www-data:www-data uploads uploads/barang uploads/profil; sed -ri \"s/Listen 80/Listen ${port}/\" /etc/apache2/ports.conf; sed -ri \"s/:80>/:${port}>/\" /etc/apache2/sites-available/000-default.conf; exec apache2-foreground"]
+CMD ["sh", "-c", "php /var/www/html/docker/import_db.php; port=${PORT:-8080}; mkdir -p uploads/barang uploads/profil; chown www-data:www-data uploads uploads/barang uploads/profil; sed -ri \"s/Listen 80/Listen ${port}/\" /etc/apache2/ports.conf; sed -ri \"s/:80>/:${port}>/\" /etc/apache2/sites-available/000-default.conf; printf '\\n[apache diag] MPM files and symlinks:\\n'; ls -ld /etc/apache2/mods-enabled/mpm_* 2>&1 || true; printf '\\n[apache diag] LoadModule mpm_ lines:\\n'; grep -RniE '^[[:space:]]*LoadModule[[:space:]]+mpm_' /etc/apache2/ 2>&1 || true; printf '\\n[apache diag] apache2ctl -M:\\n'; apache2ctl -M 2>&1 || true; exec apache2-foreground"]
