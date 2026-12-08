@@ -267,11 +267,13 @@
   .user-home .user-header {
     position: fixed;
     top: 0;
-    bottom: 0;
+    bottom: auto;
     left: 0;
     z-index: 31;
     width: min(280px, 86vw);
     height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
     transform: translateX(-105%);
     transition: transform 200ms ease;
     border-right: 1px solid var(--user-border);
@@ -283,8 +285,32 @@
   }
 
   .user-home .user-navbar {
-    min-height: 100vh;
-    padding: 22px 15px;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    gap: clamp(12px, 3dvh, 22px);
+    padding: clamp(12px, 3dvh, 22px) 15px;
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+
+  .user-home .user-nav-links {
+    min-height: 0;
+    gap: clamp(4px, 1.2dvh, 9px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .user-home .user-nav-links a {
+    min-height: clamp(40px, 7.5dvh, 48px);
+  }
+
+  .user-home .user-nav-links .user-logout {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    flex-shrink: 0;
+    margin-top: auto;
+    background: #FFFFFF;
   }
 
   .user-home .user-nav-toggle {
@@ -326,6 +352,15 @@
 
   .user-home.sidebar-open .user-sidebar-backdrop {
     display: block;
+  }
+
+  .user-home.sidebar-open {
+    overflow: hidden;
+  }
+
+  html:has(> body.user-home.sidebar-open) {
+    overflow: hidden;
+    overscroll-behavior: none;
   }
 
   .user-home .user-main {
@@ -400,6 +435,13 @@
     display: flex;
     grid-column: auto;
     padding: 16px;
+  }
+}
+
+@media (max-width: 760px) and (max-height: 560px) {
+  .user-home .user-navbar {
+    gap: 10px;
+    padding-top: 10px;
   }
 }
 
