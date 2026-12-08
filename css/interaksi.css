@@ -1,0 +1,676 @@
+.interaction-page {
+  min-height: 100vh;
+}
+
+.interaction-back,
+.interaction-text-link {
+  color: #536884;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.interaction-back:hover,
+.interaction-text-link:hover {
+  color: #263653;
+}
+
+.interaction-heading {
+  margin: 24px 0;
+}
+
+.interaction-heading h1 {
+  margin: 5px 0 8px;
+  color: #263650;
+  font-size: clamp(28px, 4vw, 40px);
+}
+
+.interaction-heading > p:last-child,
+.interaction-muted {
+  color: #68778E;
+}
+
+.interaction-kicker {
+  margin: 0 0 6px;
+  color: #315B89;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.interaction-card,
+.interaction-list-item {
+  border: 1px solid #E5E8F0;
+  border-radius: 20px;
+  background: #FFFFFF;
+  box-shadow: 0 12px 32px rgba(48, 63, 91, .07);
+}
+
+.interaction-card {
+  padding: clamp(20px, 4vw, 32px);
+}
+
+.interaction-card h2,
+.interaction-card h3 {
+  margin: 0;
+  color: #263650;
+}
+
+.interaction-card-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.interaction-card-heading h2 {
+  font-size: 24px;
+}
+
+.interaction-card-heading h3 {
+  font-size: 18px;
+}
+
+.interaction-status {
+  flex: 0 0 auto;
+  border-radius: 999px;
+  padding: 6px 11px;
+  background: #F0EEFA;
+  color: #62589E;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.interaction-status-message {
+  margin: 24px 0 8px;
+}
+
+.interaction-list {
+  display: grid;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.interaction-list-item {
+  padding: 18px;
+  box-shadow: none;
+}
+
+.interaction-list-item.is-unread {
+  border-color: #AFC9E7;
+  background: #F7FAFE;
+}
+
+.interaction-list-item .interaction-muted {
+  margin: 8px 0;
+  font-size: 13px;
+}
+
+.interaction-note {
+  margin: 14px 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #F7F8FC;
+  color: #3F4E66;
+  overflow-wrap: anywhere;
+}
+
+.interaction-form {
+  display: grid;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.interaction-form label {
+  color: #35445D;
+  font-weight: 700;
+}
+
+.interaction-form input,
+.interaction-form textarea,
+.interaction-form select {
+  width: 100%;
+  min-height: 46px;
+  border: 1px solid #D9DFEA;
+  border-radius: 12px;
+  padding: 11px 13px;
+  background: #FFFFFF;
+  color: #263650;
+  font: inherit;
+  transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+}
+
+.interaction-form textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.interaction-form input:focus,
+.interaction-form textarea:focus,
+.interaction-form select:focus {
+  outline: 3px solid rgba(110, 155, 216, .2);
+  border-color: #6E9BD8;
+}
+
+.interaction-optional {
+  color: #77849A;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.interaction-button {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 12px;
+  padding: 10px 16px;
+  background: #315B89;
+  color: #FFFFFF;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+}
+
+.interaction-button:hover {
+  background: #263653;
+}
+
+.interaction-button-secondary {
+  border: 1px solid #D9DFEA;
+  background: #FFFFFF;
+  color: #52617A;
+}
+
+.interaction-button-secondary:hover {
+  background: #F6F7FB;
+  color: #35445D;
+}
+
+.interaction-button-link {
+  margin-top: 12px;
+}
+
+.interaction-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.interaction-actions form {
+  margin: 0;
+}
+
+.interaction-messages {
+  display: grid;
+  gap: 12px;
+  max-height: 480px;
+  overflow-y: auto;
+  margin: 20px 0;
+  padding: 4px;
+}
+
+.interaction-message {
+  max-width: min(85%, 620px);
+  border-radius: 16px;
+  padding: 12px 15px;
+  background: #F2F4F9;
+  color: #34445D;
+  overflow-wrap: anywhere;
+}
+
+.interaction-message.is-mine {
+  justify-self: end;
+  background: #EAF2FC;
+}
+
+.interaction-message p {
+  margin: 0;
+}
+
+.interaction-message-author,
+.interaction-message time {
+  display: block;
+  color: #68778E;
+  font-size: 12px;
+}
+
+.interaction-message-author {
+  margin-bottom: 6px !important;
+  font-weight: 800;
+}
+
+.interaction-message time {
+  margin-top: 8px;
+  text-align: right;
+}
+
+.interaction-confirmations {
+  margin: 16px 0;
+  border-radius: 14px;
+  padding: 10px 16px;
+  background: #F7F8FC;
+}
+
+.interaction-confirmations p {
+  margin: 8px 0;
+}
+
+.interaction-mark-all {
+  margin: 0 0 16px;
+  text-align: right;
+}
+
+.interaction-empty {
+  padding: 28px 8px;
+  text-align: center;
+}
+
+.interaction-empty h2 {
+  margin: 0 0 8px;
+  color: #263650;
+}
+
+.interaction-empty p {
+  margin: 0;
+  color: #68778E;
+}
+
+.interaction-alert {
+  border-radius: 12px;
+  padding: 13px 16px;
+  background: #EAF6EF;
+  color: #286341;
+}
+
+.interaction-alert-error {
+  background: #FFF0EF;
+  color: #A6423B;
+}
+
+@media (max-width: 700px) {
+  .interaction-card-heading {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 760px) {
+  .interaction-message {
+    max-width: 94%;
+  }
+}
+
+.interaction-conversation-page .interaction-main {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: 20px;
+}
+
+.interaction-conversation-page .user-topbar {
+  margin-bottom: 0;
+}
+
+.interaction-conversation-page .interaction-back,
+.interaction-conversation-page .interaction-text-link {
+  width: fit-content;
+  color: #315B89;
+}
+
+.interaction-conversation-page .interaction-back:hover,
+.interaction-conversation-page .interaction-text-link:hover {
+  color: #263653;
+}
+
+.interaction-conversation-page .interaction-heading {
+  margin: 0;
+}
+
+.interaction-conversation-page .interaction-summary {
+  display: grid;
+  gap: 6px;
+  padding: clamp(20px, 3vw, 28px);
+  border: 1px solid #E1EAF5;
+  border-radius: 18px;
+  background: #FFFFFF;
+  box-shadow: 0 8px 24px rgba(38, 54, 83, .06);
+}
+
+.interaction-conversation-page .interaction-summary h1 {
+  margin: 0;
+  color: #263653;
+  font-size: clamp(25px, 3vw, 32px);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.interaction-conversation-page .interaction-summary > p:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0 0;
+}
+
+.interaction-conversation-page .interaction-kicker {
+  color: #315B89;
+}
+
+.interaction-conversation-page .interaction-card,
+.interaction-conversation-page .interaction-list-item {
+  min-width: 0;
+  border-color: #E1EAF5;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(38, 54, 83, .06);
+}
+
+.interaction-conversation-page .interaction-card {
+  padding: clamp(18px, 3vw, 26px);
+}
+
+.interaction-conversation-page .interaction-card h2,
+.interaction-conversation-page .interaction-card h3 {
+  color: #263653;
+}
+
+.interaction-conversation-page .interaction-card-heading h2 {
+  font-size: clamp(20px, 2.5vw, 24px);
+  line-height: 1.3;
+}
+
+.interaction-conversation-page .interaction-status {
+  border: 1px solid #DCE8F6;
+  background: #EDF4FC;
+  color: #315B89;
+}
+
+.interaction-conversation-page .interaction-list-item {
+  padding: 18px;
+  box-shadow: none;
+}
+
+.interaction-conversation-page .interaction-list-item.is-unread {
+  border-color: #C8D9EE;
+  background: #F7FAFE;
+}
+
+.interaction-conversation-page .interaction-form {
+  min-width: 0;
+}
+
+.interaction-conversation-page .interaction-form label {
+  color: #354C68;
+}
+
+.interaction-conversation-page .interaction-form input,
+.interaction-conversation-page .interaction-form textarea,
+.interaction-conversation-page .interaction-form select {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.interaction-conversation-page .interaction-form input:focus,
+.interaction-conversation-page .interaction-form textarea:focus,
+.interaction-conversation-page .interaction-form select:focus {
+  outline-color: rgba(49, 91, 137, .2);
+  border-color: #6E9BD8;
+}
+
+.interaction-conversation-page .interaction-button {
+  max-width: 100%;
+  background: #315B89;
+  overflow-wrap: anywhere;
+}
+
+.interaction-conversation-page .interaction-button:hover {
+  background: #263653;
+}
+
+.interaction-conversation-page .interaction-button-secondary {
+  border-color: #D7E2EF;
+  background: #FFFFFF;
+  color: #315B89;
+}
+
+.interaction-conversation-page .interaction-button-secondary:hover {
+  background: #F1F6FC;
+  color: #263653;
+}
+
+.interaction-conversation-page .interaction-messages {
+  min-width: 0;
+  min-height: 100px;
+  border: 1px solid #E1EAF5;
+  border-radius: 14px;
+  padding: 14px;
+  background: #F7FAFE;
+}
+
+.interaction-conversation-page .interaction-message {
+  max-width: min(85%, 620px);
+  border: 1px solid #E1EAF5;
+  background: #FFFFFF;
+}
+
+.interaction-conversation-page .interaction-message.is-mine {
+  border-color: #D5E4F5;
+  background: #EAF2FC;
+}
+
+.interaction-conversation-page .interaction-message-author {
+  color: #315B89;
+}
+
+.interaction-conversation-page .interaction-chat-composer {
+  border-top: 1px solid #E6EDF5;
+  padding-top: 20px;
+}
+
+.interaction-conversation-page .interaction-chat-composer textarea {
+  min-height: 120px;
+}
+
+.interaction-conversation-page .interaction-meeting-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.interaction-conversation-page .interaction-field {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: 8px;
+}
+
+.interaction-conversation-page .interaction-field small {
+  color: #68778E;
+  line-height: 1.5;
+}
+
+.interaction-conversation-page .interaction-meeting-form > .interaction-button {
+  justify-self: start;
+}
+
+.interaction-conversation-page .interaction-confirmations {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  border: 1px solid #E1EAF5;
+  padding: 14px;
+  background: #F7FAFE;
+}
+
+.interaction-conversation-page .interaction-confirmation-party {
+  min-width: 0;
+  margin: 0;
+  border: 1px solid #E1EAF5;
+  border-radius: 12px;
+  padding: 12px;
+  background: #FFFFFF;
+  overflow-wrap: anywhere;
+}
+
+.interaction-conversation-page .interaction-confirmation-party strong {
+  display: block;
+  margin-top: 5px;
+  color: #315B89;
+}
+
+.notification-card {
+  position: relative;
+  transition: border-color .16s ease, background-color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+
+.notification-card[data-notification-card] {
+  cursor: pointer;
+}
+
+.interaction-page .notification-card.is-unread .interaction-status {
+  background: #EAF2FC;
+  color: #315B89;
+}
+
+.notification-card[data-notification-card]:hover {
+  border-color: #AFC9E7;
+  background: #F8FBFF;
+  box-shadow: 0 10px 26px rgba(38, 54, 83, .10);
+  transform: translateY(-1px);
+}
+
+.notification-card[data-notification-card]:focus-visible {
+  outline: 3px solid rgba(49, 91, 137, .24);
+  outline-offset: 3px;
+  border-color: #315B89;
+}
+
+.notification-open-form {
+  display: none;
+}
+
+.interaction-conversation-page .interaction-alert {
+  margin: 0;
+}
+
+@media (max-width: 760px) {
+  .interaction-conversation-page .interaction-main {
+    gap: 16px;
+  }
+
+  .interaction-conversation-page .interaction-card-heading {
+    align-items: flex-start;
+  }
+
+  .interaction-conversation-page .interaction-meeting-fields,
+  .interaction-conversation-page .interaction-confirmations {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .interaction-conversation-page .interaction-message {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .interaction-conversation-page .interaction-card {
+    padding: 16px;
+  }
+
+  .interaction-conversation-page .interaction-actions .interaction-button,
+  .interaction-conversation-page .interaction-form > .interaction-button,
+  .interaction-conversation-page .interaction-confirmations + form .interaction-button {
+    width: 100%;
+  }
+}
+
+.interaction-page .interaction-back:focus-visible,
+.interaction-page .interaction-text-link:focus-visible,
+.interaction-page .interaction-button:focus-visible {
+  outline: 3px solid #315B89;
+  outline-offset: 3px;
+}
+
+.interaction-page .interaction-form input:hover:not(:disabled),
+.interaction-page .interaction-form textarea:hover:not(:disabled),
+.interaction-page .interaction-form select:hover:not(:disabled) {
+  border-color: #6E9BD8;
+}
+
+.interaction-page .interaction-form input:active:not(:disabled),
+.interaction-page .interaction-form textarea:active:not(:disabled),
+.interaction-page .interaction-form select:active:not(:disabled) {
+  border-color: #315B89;
+}
+
+.interaction-page .interaction-form input:focus-visible,
+.interaction-page .interaction-form textarea:focus-visible,
+.interaction-page .interaction-form select:focus-visible {
+  outline: 3px solid #315B89;
+  outline-offset: 2px;
+}
+
+.interaction-page .interaction-form input:disabled,
+.interaction-page .interaction-form textarea:disabled,
+.interaction-page .interaction-form select:disabled {
+  border-color: #E5EAF2;
+  background: #F3F7FD;
+  color: #64748B;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.interaction-page .interaction-form select option:checked {
+  background: #315B89;
+  color: #FFFFFF;
+}
+
+.interaction-page .interaction-button:active:not(:disabled) {
+  background: #263653;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, .18);
+}
+
+.interaction-page .interaction-button-secondary:active:not(:disabled) {
+  border-color: #315B89;
+  background: #EAF2FC;
+  color: #263653;
+}
+
+.interaction-page .interaction-button:disabled,
+.interaction-page .interaction-button:disabled:hover {
+  border-color: #E5EAF2;
+  background: #F3F7FD;
+  color: #64748B;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.interaction-page .interaction-back:active,
+.interaction-page .interaction-text-link:active {
+  color: #263653;
+}
+
+.interaction-page.interaction-conversation-page .interaction-button:hover:not(:disabled) {
+  background: #263653;
+}
+
+.interaction-page .interaction-back,
+.interaction-page .interaction-text-link {
+  transition: color 150ms ease;
+}
+
+.interaction-page .notification-card[data-notification-card]:focus-visible {
+  outline: 3px solid #315B89;
+  outline-offset: 3px;
+}
+
+.interaction-page .notification-card[data-notification-card]:active {
+  transform: none;
+  border-color: #315B89;
+  background: #EAF2FC;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, .12);
+}

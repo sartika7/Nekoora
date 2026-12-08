@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nekoora</title>
+  <link rel="stylesheet" href="css/design-tokens.css">
+  <link rel="stylesheet" href="belajar.css?v=auth-interaction-20261207-3">
+</head>
+<body class="halaman-auth">
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="auth-nav-container">
+    <div class="nav-left">
+      <div class="brand">
+        <img src="logoNekoora.png" alt="Logo Nekoora" class="brand-logo">
+        <span class="brand-text">Nekoora Find</span>
+      </div>
+    </div>
+
+    <div class="nav-menu">
+      <a class="home-btn" href="index.php">Kembali ke Find</a>
+    </div>
+  </div>
+</nav>
+
+<main class="auth-main">
+  <div class="auth-content">
+
+<section class="auth-section">
+<form class="box-login" id="form-daftar" action="proses_daftar.php" method="post">
+    <div class="auth-heading">
+      <h1 class="teks-login">Bergabung dengan Nekoora!</h1>
+      <p class="teks-deskripsi">Buat akun dan ikut membantu menemukan barang yang hilang.</p>
+    </div>
+
+  <input type="text" name="username" placeholder="Username">
+  <input type="password" name="password" placeholder="Password" minlength="8" maxlength="72" required>
+
+  <select name="provinsi" id="provinsi">
+    <option value="">Pilih Provinsi</option>
+  </select>
+
+  <select name="kabupaten" id="kabupaten" disabled>
+    <option value="">Pilih Kabupaten/Kota</option>
+  </select>
+
+<select name="kecamatan" id="kecamatan" disabled>
+  <option value="">Pilih Kecamatan</option>
+</select>
+
+<select name="desa" id="desa" disabled>
+  <option value="">Pilih Desa/Kelurahan</option>
+</select>
+
+  <button class="login-btn" type="submit">Daftar</button>
+  <p class="teks-daftar">Sudah punya akun? <a href="#" onclick="return tukar()">login</a></p>
+</form>
+</section>
+
+<section class="auth-section">
+<form class="box-login sembunyi" id="form-login" action="cek_login.php" method="post">
+  <input type="hidden" name="return_to" id="login-return-to" value="">
+  <div class="auth-heading">
+    <h1 class="teks-login">Selamat Datang Kembali!</h1>
+    <p class="teks-deskripsi">Masuk ke akun Nekoora untuk melanjutkan.</p>
+  </div>
+
+  <input type="text" name="username" placeholder="Username" required>
+  <input type="password" name="password" placeholder="Password" required>
+  <div id="pesan-login" class="pesan-error"></div>
+  
+  <button class="login-btn" type="submit">Masuk</button>
+  <p class="teks-daftar">Belum punya akun? <a href="#" onclick="return tukar()">Buat akun</a></p>
+</form>
+</section>
+
+</div>
+</main>
+
+<!-- JAVASCRIPT -->
+<script>
+    // tukar kartu buat akun dan login
+  function tukar() {
+    document.getElementById('form-daftar').classList.toggle('sembunyi');
+    document.getElementById('form-login').classList.toggle('sembunyi');
+    return false; 
+  }
+
+  if (window.location.hash === '#form-login') {
+    document.getElementById('form-daftar').classList.add('sembunyi');
+    document.getElementById('form-login').classList.remove('sembunyi');
+  } else if (window.location.hash === '#form-daftar') {
+    document.getElementById('form-login').classList.add('sembunyi');
+    document.getElementById('form-daftar').classList.remove('sembunyi');
+  }
+
+  // ambil elemen
+  const formLogin = document.getElementById('form-daftar');
+  const selectProvinsi  = document.getElementById('provinsi');
+  const selectKabupaten = document.getElementById('kabupaten');
+  const selectKecamatan = document.getElementById('kecamatan');
+  const selectDesa = document.getElementById('desa');
+  const passwordInput = formLogin.elements.password;
+
+  function validatePasswordInput() {
+    const password = passwordInput.value;
+    if (password === '') {
+      passwordInput.setCustomValidity('');
+      return;
+    }
+
+    if (password.trim() === '') {
+      passwordInput.setCustomValidity('Password tidak boleh hanya berisi spasi.');
+    } else if (Array.from(password).length < 8) {
+      passwordInput.setCustomValidity('Password minimal 8 karakter.');
+    } else if (new TextEncoder().encode(password).length > 72) {
+      passwordInput.setCustomValidity('Password maksimal 72 byte.');
+    } else {
+      passwordInput.setCustomValidity('');
+    }
+  }
+
+  passwordInput.addEventListener('input', validatePasswordInput);
+  validatePasswordInput();
+
+  // ===== 1. PERIKSA ISIAN SEBELUM DIKIRIM =====
+  formLogin.addEventListener('submit', function (e) {
+    const username = formLogin.username.value.trim();
+    const password = passwordInput.value;
+    validatePasswordInput();
+
+    if (!passwordInput.checkValidity()) {
+      e.preventDefault();
+      passwordInput.reportValidity();
+      return;
+    }
+
+    if (username === '' || password.trim() === '' || selectProvinsi.value === '' || selectKabupaten.value === '' || selectKecamatan.value === '' || selectDesa.value === '') {
+      e.preventDefault();                    // batalkan pengiriman ke PHP
+      alert('Semua kolom harus diisi.');
+    }
+  });
+
+  // ===== 2. AMBIL PROVINSI DARI API (lewat wilayah.php) =====
+  fetch('wilayah.php')
+    .then(response => response.json())
+    .then(result => {
+      console.log('Jumlah provinsi:', result.data.length);   // harus 38
+      result.data.forEach(prov => {
+        const option = new Option(prov.name, prov.name);    // yang tersimpan: NAMA provinsi
+        option.dataset.id = prov.id;                        // kodenya disimpan di belakang layar
+        selectProvinsi.add(option);
+      });
+    })
+    .catch(error => console.error('Gagal memuat data provinsi:', error));
+
+  // ===== 3. SAAT PROVINSI DIPILIH, AMBIL KABUPATEN/KOTA =====
+  selectProvinsi.addEventListener('change', function () {
+    selectKabupaten.innerHTML = '<option value="">Pilih Kabupaten/Kota</option>';
+    selectKecamatan.innerHTML = '<option value="">Pilih Kecamatan</option>';
+    selectKecamatan.disabled = true;
+    selectDesa.innerHTML = '<option value="">Pilih Desa/Kelurahan</option>';
+    selectDesa.disabled = true
+
+    if (this.value === '') {
+      selectKabupaten.disabled = true;
+      return;
+    }
+
+    const kodeProvinsi = this.options[this.selectedIndex].dataset.id;   // kode untuk memanggil API
+    selectKabupaten.disabled = false;
+
+    fetch('wilayah.php?provinsi=' + kodeProvinsi)
+      .then(response => response.json())
+      .then(result => {
+        result.data.forEach(kab => {
+          const opsi = new Option (kab.name, kab.name);
+          opsi.dataset.id = kab.id;
+          selectKabupaten.add(opsi);         
+        });
+      })
+      .catch(error => console.error('Gagal memuat data kabupaten:', error));
+  });
+
+  // === LOGIN TANPA PINDAH HALAMAN ===
+  const formMasuk = document.getElementById('form-login');
+  const pesanLogin = document.getElementById('pesan-login');
+  const requestedReturnTo = new URLSearchParams(window.location.search).get('return_to');
+  if (requestedReturnTo) {
+    document.getElementById('login-return-to').value = requestedReturnTo;
+  }
+
+  formMasuk.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    fetch('cek_login.php', {method: 'POST', body: new FormData(formMasuk) })
+      .then(response => response.json())
+      .then(hasil => {
+        if (hasil.status) {
+          window.location.href = hasil.tujuan; // berhasil: pindaah sesuai role (admin/user)
+        } else {
+          pesanLogin.textContent = hasil.pesan; // gagal: tampilkan pesan di kartu
+          pesanLogin.classList.add('tampil');
+        }
+      })
+      .catch (() => {
+        pesanLogin.textContent = 'Gagal menghubungi server. Coba lagi.';
+        pesanLogin.classList.add('tampil');
+      });
+  });
+
+  // Pesan merah hilang begitu mengetik ulang
+  formMasuk.addEventListener('input', () => pesanLogin.classList.remove('tampil'));
+
+
+    // KABUPATEN dipilih -> isi KECAMATAN
+  selectKabupaten.addEventListener('change', function () {
+    selectKecamatan.innerHTML = '<option value="">Pilih Kecamatan</option>';
+    selectDesa.innerHTML = '<option value="">Pilih Desa/Kelurahan</option>';
+    selectKecamatan.disabled = true;
+    selectDesa.disabled = true;
+    if (this.value === '') return;
+
+    const kode = this.options[this.selectedIndex].dataset.id;
+    selectKecamatan.disabled = false;
+
+    fetch('wilayah.php?tipe=districts&kode=' + kode)
+      .then(response => response.json())
+      .then(result => {
+        result.data.forEach(kec => {
+          const opsi = new Option(kec.name, kec.name);
+          opsi.dataset.id = kec.id;
+          selectKecamatan.add(opsi);
+        });
+      })
+      .catch(error => console.error('Gagal memuat kecamatan:', error));
+  });
+
+
+  // KECAMATAN dipilih -> isi DESA
+selectKecamatan.addEventListener('change', function () {
+  selectDesa.innerHTML = '<option value="">Pilih Desa/Kelurahan</option>';
+  selectDesa.disabled = true;
+  if (this.value === '') return;
+
+  const kode = this.options[this.selectedIndex].dataset.id;
+  selectDesa.disabled = false;
+
+  fetch('wilayah.php?tipe=villages&kode=' + kode)
+    .then(response => response.json())
+    .then(result => {
+      result.data.forEach(desa => selectDesa.add(new Option(desa.name, desa.name)));
+    })
+    .catch(error => console.error('Gagal memuat desa:', error));
+});
+</script>
+
+</body>
+</html>

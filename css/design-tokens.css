@@ -1,0 +1,42 @@
+:root {
+  --nf-color-navy: #263653;
+  --nf-color-blue-primary: #315B89;
+  --nf-color-blue-accent: #6E9BD8;
+  --nf-color-blue-soft: #EAF2FC;
+  --nf-color-blue-pale: #F3F7FD;
+  --nf-color-background: #F8FAFD;
+  --nf-color-white: #FFFFFF;
+  --nf-color-border: #E5EAF2;
+  --nf-color-text-muted: #64748B;
+  --nf-color-blue-pastel: #B8D1F5;
+  --nf-color-pink-pastel: #F3CADB;
+  --nf-color-pink-soft: #F9EAF1;
+  --nf-color-lavender: #7669B8;
+  --nf-color-lavender-soft: #F0EEFA;
+
+  --nf-font-family: "Segoe UI", Arial, sans-serif;
+  --nf-font-size-meta: 0.6875rem;
+  --nf-font-size-caption: 0.75rem;
+  --nf-font-size-small: 0.875rem;
+  --nf-font-size-body-compact: 0.9375rem;
+  --nf-font-size-body: 1rem;
+  --nf-font-size-heading-3: 1.125rem;
+  --nf-font-size-heading-2: clamp(1.25rem, 2vw, 1.5rem);
+  --nf-font-size-heading-1: clamp(1.75rem, 3vw, 2rem);
+  --nf-font-size-display: clamp(2.5rem, 4.2vw, 3.875rem);
+
+  --nf-space-4: 4px;
+  --nf-space-8: 8px;
+  --nf-space-12: 12px;
+  --nf-space-16: 16px;
+  --nf-space-24: 24px;
+  --nf-space-32: 32px;
+  --nf-space-48: 48px;
+
+  --nf-radius-control: 10px;
+  --nf-radius-card: 18px;
+  --nf-radius-pill: 999px;
+
+  --nf-shadow-card: 0 8px 24px rgba(38, 54, 83, 0.06);
+  --nf-shadow-elevation: 0 16px 40px rgba(38, 54, 83, 0.12);
+}

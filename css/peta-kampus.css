@@ -1,0 +1,1344 @@
+.campus-map-section {
+  min-width: 0;
+  margin: 0 0 32px;
+}
+
+.campus-map-canvas {
+  max-width: 920px;
+  margin-inline: auto;
+  overflow: hidden;
+  border: 1px solid #D7E1ED;
+  border-radius: 17px;
+  background: #F3F6FA;
+}
+
+.campus-map-layout {
+  display: block;
+}
+
+.campus-map-layout.has-selected-area {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(300px, 0.8fr);
+  align-items: start;
+  gap: 18px;
+}
+
+.campus-map-layout.has-selected-area .campus-map-canvas {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+.campus-map-layout.has-selected-area .campus-map-report-panel {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+}
+
+.campus-map-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: hidden;
+}
+
+.campus-ground {
+  fill: url(#campus-ground-gradient);
+}
+
+.campus-island-shadow {
+  fill: #B5C0B9;
+  opacity: 0.62;
+  transform: translateY(9px);
+}
+
+.campus-island {
+  fill: #BFD4B9;
+  stroke: #E5EEE3;
+  stroke-width: 5;
+  stroke-linejoin: round;
+}
+
+.campus-landscape-base,
+.campus-landscape-details,
+.campus-building-detail-layer {
+  pointer-events: none;
+}
+
+.campus-lawn {
+  fill: url(#campus-lawn-gradient);
+  stroke: #B1CBAF;
+  stroke-width: 3;
+}
+
+.campus-lawn-north {
+  fill: #D7E7D1;
+  opacity: 0.92;
+}
+
+.campus-lawn-south {
+  fill: #B9D2B5;
+  opacity: 0.9;
+}
+
+.campus-garden-bed {
+  fill: #D7E8D3;
+  stroke: #A9C89F;
+  stroke-width: 3;
+}
+
+.campus-garden-bed-east {
+  fill: #C3D9BA;
+}
+
+.campus-walkway-edge,
+.campus-walkway {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.campus-walkway-edge {
+  stroke: #BCC4BC;
+  stroke-width: 20;
+}
+
+.campus-walkway {
+  stroke: #F3EEDC;
+  stroke-width: 13;
+}
+
+.campus-tree-shadow,
+.campus-shrub-shadow,
+.campus-car-shadow {
+  fill: #697B6D;
+  opacity: 0.2;
+}
+
+.campus-tree-trunk {
+  fill: #987459;
+  stroke: #795E49;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.campus-tree-canopy-base {
+  fill: #668F70;
+  stroke: #557E61;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.campus-tree-canopy-mid {
+  fill: #80A984;
+}
+
+.campus-tree-highlight {
+  fill: #A9C995;
+  opacity: 0.9;
+}
+
+.campus-tree-vein {
+  fill: none;
+  stroke: #6E9975;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.campus-pine-layer-back {
+  fill: #5D8568;
+}
+
+.campus-pine-layer {
+  fill: #779D77;
+  stroke: #5A8061;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.campus-pine-highlight {
+  fill: #A8C795;
+  opacity: 0.85;
+}
+
+.campus-shrub-base {
+  fill: #779F78;
+  stroke: #618966;
+  stroke-width: 1.5;
+}
+
+.campus-shrub-highlight {
+  fill: #B1CC98;
+}
+
+.campus-flowerbed-edge {
+  fill: #9BB88F;
+  stroke: #799C76;
+  stroke-width: 2;
+}
+
+.campus-flowerbed-soil {
+  fill: #C9DAB5;
+}
+
+.campus-flower-stem,
+.campus-flower-leaf {
+  fill: none;
+  stroke: #638B68;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.campus-flower-head {
+  fill: #F5D99A;
+  stroke: #D7AE68;
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+.campus-flower-center {
+  fill: #D89557;
+}
+
+.campus-parking-surface {
+  fill: #69757A;
+  stroke: #DEE2D8;
+  stroke-width: 3;
+}
+
+.campus-parking-outline {
+  fill: none;
+  stroke: #F2F1E9;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.campus-parking-marking {
+  fill: none;
+  stroke: #F3EEDC;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.campus-car-body {
+  fill: #F8FBFD;
+  stroke: #7F9DB3;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.campus-parked-car-blue .campus-car-body {
+  fill: #8FB8D2;
+  stroke: #5B88A5;
+}
+
+.campus-parked-car-green .campus-car-body {
+  fill: #A8C5A3;
+  stroke: #6F9270;
+}
+
+.campus-car-window {
+  fill: #6E94AB;
+  stroke: #F2F8FA;
+  stroke-width: 0.8;
+  stroke-linejoin: round;
+}
+
+.campus-car-detail {
+  fill: none;
+  stroke: #7893A5;
+  stroke-width: 1;
+  stroke-linecap: round;
+}
+
+.campus-roads {
+  pointer-events: none;
+}
+
+.campus-road-edge,
+.campus-road {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.campus-road-edge {
+  stroke: #B8C0B8;
+  stroke-width: 39;
+}
+
+.campus-road {
+  stroke: #4F5A60;
+  stroke-width: 30;
+}
+
+.campus-road-edge.campus-road-marked {
+  stroke-width: 43;
+}
+
+.campus-road.campus-road-marked {
+  stroke-width: 35;
+}
+
+.campus-road-dashes {
+  fill: none;
+  stroke: #F4EDCE;
+  stroke-width: 2.5;
+  stroke-dasharray: 9 15;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.campus-roundabout-edge {
+  fill: #BEC9BB;
+  stroke: #F5F1E4;
+  stroke-width: 8;
+}
+
+.campus-roundabout {
+  fill: #D8E2CD;
+  stroke: #97AE91;
+  stroke-width: 3;
+}
+
+.campus-fountain-shadow {
+  fill: #50605C;
+  opacity: 0.28;
+}
+
+.campus-fountain-basin {
+  fill: #DDE8DD;
+  stroke: #829A91;
+  stroke-width: 3;
+}
+
+.campus-fountain-water {
+  fill: #72B8CB;
+  stroke: #E6F3E8;
+  stroke-width: 2;
+}
+
+.campus-fountain-spray {
+  fill: #E7F5F0;
+  stroke: #72B8CB;
+  stroke-width: 2;
+}
+
+.campus-fountain-highlight {
+  fill: none;
+  stroke: #F7FFFF;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.campus-building {
+  cursor: pointer;
+  outline: none;
+}
+
+.campus-building-visual {
+  transform-box: fill-box;
+  transform-origin: center 72%;
+  transition: filter 180ms ease, transform 180ms ease;
+}
+
+.campus-building-hit-area,
+.campus-building-hit-shadow {
+  fill: transparent;
+  pointer-events: all;
+}
+
+.campus-building-hit-area--arch {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 28;
+  pointer-events: stroke;
+}
+
+.campus-building:hover .campus-building-visual,
+.campus-building.is-selected .campus-building-visual,
+.campus-building:focus-visible .campus-building-visual {
+  transform: translateY(-8px) scale(1.035);
+  filter: drop-shadow(0 10px 8px rgba(40, 77, 112, 0.2));
+}
+
+.campus-building.is-selected .campus-building-visual {
+  animation: campus-building-select 420ms ease-out;
+}
+
+.campus-building:focus-visible .campus-building-visual {
+  filter: drop-shadow(0 7px 6px rgba(40, 77, 112, 0.3));
+}
+
+.campus-building.is-selected .campus-building-front,
+.campus-building:hover .campus-building-front,
+.campus-building:focus-visible .campus-building-front {
+  fill: #B9D4EB;
+  stroke: #145DA0;
+}
+
+.campus-building.is-selected .campus-building-side,
+.campus-building:hover .campus-building-side,
+.campus-building:focus-visible .campus-building-side {
+  fill: #83ACD0;
+  stroke: #145DA0;
+}
+
+.campus-building.is-selected .campus-building-label,
+.campus-building:hover .campus-building-label,
+.campus-building:focus-visible .campus-building-label {
+  fill: #123F69;
+}
+
+.campus-building-shadow {
+  fill: #AEBDCE;
+  opacity: 0.48;
+}
+
+.campus-building-front {
+  fill: #D7E5F2;
+  stroke: #8BA3BA;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.campus-building-side {
+  fill: #A9C0D5;
+  stroke: #829BB3;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.campus-building-roof {
+  fill: #F8FBFF;
+  stroke: #9FB4C8;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.campus-building-roof-edge,
+.campus-building-plinth {
+  fill: none;
+  stroke: #7D94A4;
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+
+.campus-building-plinth {
+  stroke: #718696;
+  stroke-width: 5;
+}
+
+.campus-building-art,
+.campus-gate-art {
+  pointer-events: auto;
+}
+
+.campus-building-floor-lines {
+  fill: none;
+  stroke: #819BAA;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.campus-roof-parapet-front {
+  fill: #F7FAFC;
+  stroke: #879BA8;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.campus-roof-parapet-front--fmipa {
+  fill: #B65D45;
+  stroke: #7F4035;
+}
+
+.campus-roof-parapet-front--library {
+  fill: #A95348;
+  stroke: #783D37;
+}
+
+.campus-roof-parapet-side {
+  fill: #B5C6CE;
+  stroke: #7E929C;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.campus-roof-parapet-side--fmipa {
+  fill: #B65D45;
+  stroke: #633632;
+}
+
+.campus-roof-parapet-side--library {
+  fill: #B65D45;
+  stroke: #633632;
+}
+
+.campus-roof-hip-front,
+.campus-roof-hip-side {
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.campus-roof-hip-front {
+  fill: #A95348;
+  stroke: #783D37;
+}
+
+.campus-roof-hip-side {
+  fill: #793F3A;
+  stroke: #633632;
+}
+
+.campus-roof-eave-front,
+.campus-roof-eave-side {
+  stroke: #704239;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.campus-roof-eave-front--teknik {
+  fill: #86453C;
+}
+
+.campus-roof-eave-front--pertanian {
+  fill: #A95A43;
+}
+
+.campus-roof-eave-front--sastra {
+  fill: #75463B;
+}
+
+.campus-roof-eave-side {
+  fill: #694038;
+}
+
+.campus-roof-ridge {
+  fill: none;
+  stroke: #E0A080;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.campus-facade-feature-panel {
+  stroke: #8AA1AC;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.campus-facade-feature-panel--teknik {
+  fill: #D4E1D2;
+}
+
+.campus-facade-feature-panel--pertanian {
+  fill: #D4E1D2;
+}
+
+.campus-facade-feature-panel--library {
+  fill: #DAE9EC;
+}
+
+.campus-facade-feature-lines {
+  fill: none;
+  stroke: #879DA3;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.campus-entrance-flat-canopy {
+  fill: #8DA8B7;
+  stroke: #637F8D;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.campus-entrance-portico-side {
+  stroke: #806C58;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.campus-entrance-portico-side--teknik {
+  fill: #98624E;
+}
+
+.campus-entrance-portico-side--sastra {
+  fill: #B6AA91;
+}
+
+.campus-entrance-portico-front {
+  stroke: #806C58;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.campus-entrance-portico-front--teknik {
+  fill: #D7E4E9;
+}
+
+.campus-entrance-portico-front--sastra {
+  fill: #DDE8D9;
+}
+
+.campus-entrance-door {
+  fill: #476B77;
+  stroke: #F3EADD;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.campus-entrance-door--sastra {
+  fill: #735548;
+}
+
+.campus-entrance-portico-roof {
+  stroke: #72564B;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.campus-entrance-portico-roof--teknik {
+  fill: #B65D45;
+}
+
+.campus-entrance-portico-roof--sastra {
+  fill: #B65D45;
+}
+
+.campus-entrance-portico-eave {
+  stroke: #71453C;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.campus-entrance-portico-eave--teknik {
+  fill: #773D36;
+}
+
+.campus-entrance-portico-eave--sastra {
+  fill: #765044;
+}
+
+.campus-entrance-column {
+  fill: none;
+  stroke: #F6F0DF;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.campus-entrance-column--sastra {
+  stroke: #C8B99F;
+}
+
+.campus-entrance-sign-panel {
+  fill: none;
+  stroke: #F6E5BC;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.campus-building-side-window {
+  fill: #78A1B8;
+  stroke: #E0EEF1;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.campus-building-door {
+  fill: #456B7C;
+  stroke: #E3EDF0;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.campus-entrance-sign {
+  fill: #FFF8EE;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  text-anchor: middle;
+}
+
+.campus-building-detail {
+  fill: none;
+  stroke: #7693AD;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.campus-building-front--teknik {
+  fill: #DDE8D9;
+}
+
+.campus-building-side--teknik {
+  fill: #8EAF91;
+}
+
+.campus-building-roof--teknik {
+  fill: #B65D45;
+  stroke: #7F4035;
+}
+
+.campus-building-front--fmipa {
+  fill: #DDE8D9;
+}
+
+.campus-building-side--fmipa {
+  fill: #8EAF91;
+}
+
+.campus-building-roof--fmipa {
+  fill: #B65D45;
+  stroke: #7F4035;
+}
+
+.campus-building-front--pertanian {
+  fill: #DDE8D9;
+}
+
+.campus-building-side--pertanian {
+  fill: #8EAF91;
+}
+
+.campus-building-roof--pertanian {
+  fill: #B65D45;
+  stroke: #7F4035;
+}
+
+.campus-building-front--sastra {
+  fill: #DDE8D9;
+}
+
+.campus-building-side--sastra {
+  fill: #8EAF91;
+}
+
+.campus-building-roof--sastra {
+  fill: #B65D45;
+  stroke: #7F4035;
+}
+
+.campus-building-front--perpustakaan {
+  fill: #DDE8D9;
+}
+
+.campus-building-side--perpustakaan {
+  fill: #8EAF91;
+}
+
+.campus-building-roof--perpustakaan {
+  fill: #B65D45;
+  stroke: #7F4035;
+}
+
+.campus-building-window {
+  fill: url(#campus-glass-gradient);
+  stroke: #7093AC;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+
+.campus-building-window--teknik {
+  fill: #B2D3B2;
+}
+
+.campus-building-window--fmipa {
+  fill: #B2D3B2;
+}
+
+.campus-building-window--pertanian {
+  fill: #B2D3B2;
+}
+
+.campus-building-window--sastra {
+  fill: #B2D3B2;
+}
+
+.campus-building-window--perpustakaan {
+  fill: #B2D3B2;
+}
+
+.campus-building-art--teknik .campus-building-side-window,
+.campus-building-art--fmipa .campus-building-side-window,
+.campus-building-art--sastra .campus-building-side-window,
+.campus-building-art--perpustakaan .campus-building-side-window {
+  fill: #B2D3B2;
+}
+
+.campus-building-window-glint {
+  fill: none;
+  stroke: #F7FCFF;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.campus-facade-fin {
+  fill: #3F759B;
+}
+
+.campus-facade-canopy {
+  fill: #A94E49;
+  stroke: #773B38;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.campus-fmipa-center {
+  fill: #D4E1D2;
+  stroke: #AEBBC0;
+  stroke-width: 2;
+  stroke-linejoin: bevel;
+}
+
+.campus-fmipa-lattice {
+  fill: none;
+  stroke: #8098A4;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.campus-facade-fascia {
+  fill: #B8D0E0;
+  stroke: #87A9C1;
+  stroke-width: 1;
+}
+
+.campus-facade-academic-band {
+  fill: none;
+  stroke: #6B91AA;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.campus-roof-academic-detail {
+  fill: none;
+  stroke: #7295AE;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.campus-roof-terracotta {
+  fill: #C27658;
+  stroke: #8B4F40;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.campus-roof-tiles {
+  fill: none;
+  stroke: #E2AE84;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+
+.campus-sastra-portico {
+  fill: none;
+  stroke: #D8C9B0;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.campus-facade-cultural-arch {
+  fill: none;
+  stroke: #9A7765;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.campus-library-glass {
+  fill: url(#campus-glass-gradient);
+  stroke: #6C93A9;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.campus-library-floor-lines {
+  stroke: #F4FBFC;
+  stroke-width: 3;
+}
+
+.campus-library-mullions {
+  fill: none;
+  stroke: #E7F4F4;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.campus-library-canopy {
+  fill: #4E7893;
+  stroke: #385D76;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.campus-library-canopy-edge {
+  fill: #355C72;
+  stroke: #2F5267;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.campus-library-door {
+  fill: #5C839E;
+  stroke: #E8F4F8;
+  stroke-width: 1.5;
+}
+
+.campus-library-book-mark {
+  fill: none;
+  stroke: #4F7F9B;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.campus-building-label {
+  fill: #294354;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  paint-order: stroke;
+  stroke: #F6F5E9;
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+
+.campus-building-label--fmipa {
+  font-size: 14px;
+  letter-spacing: 0.2px;
+}
+
+.campus-gate-pillar-front,
+.campus-gate-pillar-side,
+.campus-gate-pillar-cap,
+.campus-gate-portal-front,
+.campus-gate-portal-side,
+.campus-gate-portal-cap {
+  stroke-linejoin: round;
+  stroke-width: 2.5;
+}
+
+.campus-gate-portal-front {
+  fill: #E8ECEE;
+  stroke: #87949A;
+}
+
+.campus-gate-portal-side {
+  fill: #B2BEC2;
+  stroke: #77868C;
+}
+
+.campus-gate-portal-cap {
+  fill: #F6F7F3;
+  stroke: #A5B0B3;
+}
+
+.campus-gate-pillar-front {
+  fill: #D2A747;
+  stroke: #8D7039;
+}
+
+.campus-gate-pillar-side {
+  fill: #A7803D;
+  stroke: #765C31;
+}
+
+.campus-gate-pillar-cap {
+  fill: #E2BE69;
+  stroke: #947840;
+}
+
+.campus-gate-arch,
+.campus-gate-arch-shadow,
+.campus-gate-lattice,
+.campus-gate-crossbeam {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.campus-gate-arch-shadow {
+  stroke: #27383F;
+  stroke-width: 13;
+}
+
+.campus-gate-arch {
+  stroke: #38484D;
+  stroke-width: 8;
+}
+
+.campus-gate-lattice {
+  stroke: #46545A;
+  stroke-width: 2.5;
+}
+
+.campus-gate-crossbeam {
+  stroke: #38484D;
+  stroke-width: 5;
+}
+
+.campus-gate-roadway {
+  fill: #535F64;
+  stroke: #E7E2D4;
+  stroke-width: 2;
+}
+
+.campus-gate-plaque {
+  fill: #37576A;
+  stroke: #E2C270;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.campus-gate-plaque-shine {
+  fill: none;
+  stroke: #B8D3E4;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.campus-gate-title {
+  fill: #F5E8B9;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-anchor: middle;
+}
+
+.campus-gate-pillar-detail {
+  fill: #B7CDDC;
+  stroke: #7891A9;
+  stroke-width: 1;
+}
+
+.campus-gate-lamp {
+  fill: #F5D99A;
+  stroke: #9C855B;
+  stroke-width: 1;
+}
+
+.campus-map-report-panel {
+  position: relative;
+  max-width: 920px;
+  margin: 16px auto 0;
+  padding: 18px 56px 18px 18px;
+  border: 1px solid #D7E1ED;
+  border-radius: 15px;
+  background: #FFFFFF;
+  box-shadow: 0 8px 24px rgba(35, 67, 103, 0.08);
+}
+
+.campus-map-report-panel[hidden] {
+  display: none;
+}
+
+.campus-map-report-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #D7E1ED;
+  border-radius: 10px;
+  background: #FFFFFF;
+  color: #304C68;
+  cursor: pointer;
+  font: inherit;
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.campus-map-report-close:hover,
+.campus-map-report-close:focus-visible {
+  border-color: #315B89;
+  color: #315B89;
+}
+
+.campus-map-report-heading {
+  margin-bottom: 12px;
+  padding-right: 4px;
+}
+
+.campus-map-report-heading h2 {
+  margin: 0;
+  color: #263653;
+  font-size: 1.12rem;
+  line-height: 1.4;
+}
+
+.campus-map-report-heading .campus-map-report-count {
+  margin: 4px 0 0;
+  color: #64748B;
+  font-size: 0.83rem;
+}
+
+.campus-map-report-controls {
+  margin-bottom: 10px;
+  display: grid;
+  gap: 10px;
+}
+
+.campus-map-report-search-label {
+  display: grid;
+  gap: 5px;
+  color: #38536F;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.campus-map-report-search {
+  width: 100%;
+  min-height: 38px;
+  padding: 8px 10px;
+  border: 1px solid #CEDBE8;
+  border-radius: 9px;
+  background: #FBFDFF;
+  color: #243D59;
+  font: inherit;
+  font-size: 0.84rem;
+}
+
+.campus-map-report-search:focus-visible,
+.campus-map-report-filter:focus-visible,
+.campus-map-report-close:focus-visible,
+.campus-map-report-card:focus-visible {
+  outline: 3px solid rgba(110, 155, 216, 0.45);
+  outline-offset: 2px;
+}
+
+.campus-map-report-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.campus-map-report-filter {
+  min-height: 32px;
+  padding: 6px 10px;
+  border: 1px solid #DBE5EF;
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: #52667D;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.campus-map-report-filter:hover,
+.campus-map-report-filter[aria-pressed="true"] {
+  border-color: #315B89;
+  background: #315B89;
+  color: #FFFFFF;
+}
+
+.campus-map-report-count {
+  margin: 0 0 8px;
+  color: #64748B;
+  font-size: 0.8rem;
+}
+
+.campus-map-report-list {
+  max-height: 360px;
+  display: grid;
+  gap: 9px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.campus-map-report-card {
+  min-width: 0;
+  padding: 12px 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  border: 1px solid #E1E8F0;
+  border-radius: 12px;
+  background: #FBFDFF;
+  color: inherit;
+  text-decoration: none;
+}
+
+.campus-map-report-photo {
+  width: 82px;
+  height: 82px;
+  flex: 0 0 82px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  border: 1px solid #E1E8F0;
+  border-radius: 9px;
+  background: #F3F6FA;
+}
+
+.campus-map-report-photo img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  background: #FFFFFF;
+}
+
+.campus-map-photo-fallback {
+  width: 100%;
+  height: 100%;
+  padding: 7px;
+  display: grid;
+  place-items: center;
+  color: #738399;
+  font-size: 0.65rem;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.campus-map-report-copy {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.campus-map-report-card:hover,
+.campus-map-report-card:focus-visible {
+  border-color: #9BB9D4;
+  background: #F5F9FD;
+}
+
+.campus-map-report-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.campus-map-report-title {
+  min-width: 0;
+  margin: 0;
+  color: #243D59;
+  font-size: 0.92rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.campus-map-report-type {
+  flex: 0 0 auto;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #EDF3F8;
+  color: #4B6178;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.campus-map-report-type.is-lost {
+  background: #FFF3E7;
+  color: #A45B12;
+}
+
+.campus-map-report-type.is-found {
+  background: #E8F6EF;
+  color: #21744C;
+}
+
+.campus-map-report-meta {
+  margin: 5px 0 0;
+  color: #738399;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.campus-map-empty,
+.campus-map-error {
+  margin: 0;
+  padding: 14px;
+  border-radius: 11px;
+  background: #F5F8FB;
+  color: #697D93;
+  font-size: 0.88rem;
+}
+
+.campus-map-error {
+  background: #FFF5F3;
+  color: #A23D32;
+}
+
+@keyframes campus-building-select {
+  0% {
+    transform: translateY(0) scale(1);
+    filter: drop-shadow(0 0 0 rgba(40, 77, 112, 0));
+  }
+  55% {
+    transform: translateY(-12px) scale(1.055);
+    filter: drop-shadow(0 12px 10px rgba(40, 77, 112, 0.28));
+  }
+  100% {
+    transform: translateY(-8px) scale(1.035);
+    filter: drop-shadow(0 10px 8px rgba(40, 77, 112, 0.2));
+  }
+}
+
+@media (max-width: 880px) {
+  .campus-map-layout.has-selected-area {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .campus-map-section {
+    margin-bottom: 24px;
+  }
+
+  .campus-map-canvas {
+    border-radius: 12px;
+  }
+
+  .campus-building-label {
+    font-size: 24px;
+    stroke-width: 6px;
+  }
+
+  .campus-building-label--fmipa {
+    font-size: 20px;
+  }
+
+  .campus-map-report-panel {
+    padding: 15px 48px 15px 12px;
+    border-radius: 12px;
+  }
+
+  .campus-map-report-card {
+    padding: 10px;
+    gap: 9px;
+  }
+
+  .campus-map-report-photo {
+    width: 68px;
+    height: 68px;
+    flex-basis: 68px;
+  }
+
+  .campus-map-report-title-row {
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .campus-building-visual,
+  .campus-building.is-selected .campus-building-visual {
+    animation-duration: 0.01ms;
+    transition-duration: 0.01ms;
+  }
+}
+
