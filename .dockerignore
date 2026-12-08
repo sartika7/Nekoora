@@ -8,3 +8,4 @@ uploads/barang/**
 uploads/profil/**
 !uploads/profil/
 !uploads/profil/.htaccess
+!db_sartika*.sql
