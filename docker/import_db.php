@@ -2,7 +2,7 @@
 // Impor sekali jalan: hanya jika penanda _import_done belum ada di database.
 $h = getenv('MYSQLHOST'); $u = getenv('MYSQLUSER'); $p = getenv('MYSQLPASSWORD');
 $d = getenv('MYSQLDATABASE'); $port = (int) (getenv('MYSQLPORT') ?: 3306);
-$file = '/var/www/html/db_sartika (7).sql';
+$files = glob('/var/www/html/db_sartika*.sql'); rsort($files); $file = $files[0] ?? '';
 if (!$h || !$u || !$d || !is_file($file)) { fwrite(STDERR, "[import] dilewati: konfigurasi/file tidak ada\n"); exit(0); }
 mysqli_report(MYSQLI_REPORT_OFF);
 $db = null;
