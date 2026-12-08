@@ -1,0 +1,9 @@
+{
+    "require": {
+        "php": ">=8.2",
+        "ext-mysqli": "*",
+        "ext-mbstring": "*",
+        "ext-gd": "*",
+        "ext-fileinfo": "*"
+    }
+}
