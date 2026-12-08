@@ -1,0 +1,10 @@
+.git
+.env
+.env.*
+**/*.sql
+uploads/barang/**
+!uploads/barang/
+!uploads/barang/.htaccess
+uploads/profil/**
+!uploads/profil/
+!uploads/profil/.htaccess
