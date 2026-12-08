@@ -6,6 +6,19 @@ RUN docker-php-ext-install mysqli \
     && a2enconf uploads \
     && printf 'upload_max_filesize=5M\npost_max_size=8M\n' > /usr/local/etc/php/conf.d/uploads.ini
 
+RUN set -eu; \
+    for module in mpm_event mpm_worker; do \
+        if [ -e "/etc/apache2/mods-enabled/${module}.load" ]; then \
+            a2dismod "$module"; \
+        fi; \
+    done; \
+    a2enmod mpm_prefork; \
+    mpm_count="$(find /etc/apache2/mods-enabled -maxdepth 1 -name 'mpm_*.load' | wc -l)"; \
+    [ "$mpm_count" -eq 1 ]; \
+    [ -e /etc/apache2/mods-enabled/mpm_prefork.load ]; \
+    apache_modules="$(apache2ctl -M 2>&1)" || { printf '%s\n' "$apache_modules"; exit 1; }; \
+    printf '%s\n' "$apache_modules" | grep -Eq '^[[:space:]]+mpm_prefork_module[[:space:]]+\(shared\)$'
+
 WORKDIR /var/www/html
 COPY . /var/www/html/
 
